@@ -71,7 +71,7 @@ window.DSH_CHAPTERS.push({
         本次在 macOS 隔离实例上的实测中，无 Cookie 和错误签名都返回 <code>401</code>，而伪造 Cookie 调用 <code>permissionPresets/catalog</code> 返回 <code>200</code>，且 <code>result.ok === true</code>。用启动 token 正常登录得到的 Cookie 作对照，返回同一预设目录；还在 <code>seatbeltProfileArgs()</code> 的 workspace-write 规则下读到了同一凭据文件，摘要与宿主机一致。该链的前提是攻击者已能在同一用户的沙箱进程中执行命令，并非远程未认证攻击；它把沙箱内的文件读取权限变成了对宿主 DSH 控制面的 Owner 级访问。
       </p>
       <p>
-        本次实测只用了只读 RPC，没有调用无沙箱终端，也没有安装插件。其余 4 条路径的动态验证记录见 6.5.2。
+        本次实测只用了只读 RPC，没有调用无沙箱终端，也没有安装插件。其余 4 条路径的动态验证记录见 12.1.2。
       </p>
     </div>
 
@@ -226,7 +226,7 @@ window.DSH_CHAPTERS.push({
     <div class="risk-lab" data-risk-lab>
       <div class="risk-lab-head">
         <div class="risk-lab-head-copy">
-          <div class="risk-lab-overline"><span class="risk-lab-dot" aria-hidden="true"></span>6.5.1 · 交互式复现演示</div>
+          <div class="risk-lab-overline"><span class="risk-lab-dot" aria-hidden="true"></span>12.1.1 · 交互式复现演示</div>
           <div class="risk-lab-title">五条路径的判断过程</div>
           <p>每个演示列出 3 到 4 个判断步骤。点击“运行”逐项显示；重置后会恢复初始状态。绿色表示该操作被拦下，灰色表示流程继续，红色表示源码中的放行结果。</p>
         </div>
