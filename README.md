@@ -1,5 +1,7 @@
 # DeepSeek Harness 架构学习文档
 
+[中文](README.md) | [English](README.en.md)
+
 在线阅读：[cybermaxluo.github.io/deepseek-harness-course](https://cybermaxluo.github.io/deepseek-harness-course/)
 
 这是一本基于 `deepseek-ai/deepseek-harness` `v0.3.0-rc.3`（`d87fa15e`）源码整理的中文学习文档。它从总览和参考架构讲到 Agent 核心、Harness 运行时、设计权衡、运行期问题、安全设计和自检题。
