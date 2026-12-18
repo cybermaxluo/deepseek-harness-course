@@ -119,6 +119,7 @@ window.DSH_CHAPTERS.push({
           <a href="https://github.com/teloa-ai/teloa" target="_blank" rel="noopener">Teloa</a>、
           <a href="https://github.com/teloa-ai/agent-baseline-assessor" target="_blank" rel="noopener">Teloa 智能体安全基线</a>、
           <a href="https://xeye.io/key" target="_blank" rel="noopener">Xeye Key</a>（<a href="https://xeye.io/" target="_blank" rel="noopener">Xeye Labs</a>）、
+          <a href="https://github.com/cybermaxluo/deepseek-harness-security-review" target="_blank" rel="noopener">DSH 安全复核与补丁仓库</a>、
           <a href="https://github.com/cybermaxluo/AISecOps" target="_blank" rel="noopener">《AISecOps》</a>、
           <a href="https://github.com/cybermaxluo/web3-quant-course" target="_blank" rel="noopener">《量化交易入门实验课》</a>与
           <a href="https://github.com/cybermaxluo/crypto-exchange-security-research" target="_blank" rel="noopener">Web3 交易所安全研究</a>。
