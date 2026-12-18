@@ -1,25 +1,25 @@
 window.DSH_CHAPTERS.push({
-  id: 'ch4',
-  num: '04',
-  group: '权衡与可靠性',
-  shortTitle: '设计权衡与选型',
+  id: 'app-a',
+  num: 'A',
+  group: '附录',
+  shortTitle: '架构权衡与部署选型',
   sections: [
-    { id: 'to-1', title: '4.1 取舍 1：全插件 Cordis IoC vs 硬编码主循环' },
-    { id: 'to-2', title: '4.2 取舍 2：事件溯源日志 vs 关系型 CRUD 状态库' },
-    { id: 'to-3', title: '4.3 取舍 3：严格 One-Shot 审批 vs 会话级权限缓存' },
-    { id: 'to-4', title: '4.4 取舍 4：OS 写隔离沙箱 vs 容器/MicroVM 全隔离' },
-    { id: 'to-5', title: '4.5 取舍 5：PTC 编程式调工具 vs 原生 Function Calling' },
-    { id: 'to-6', title: '4.6 取舍 6：独立原生守护进程 vs N-API 原生模块' },
-    { id: 'to-7', title: '4.7 取舍 7：Plan Mode 软提示 vs 硬工具摘除/只读锁' },
-    { id: 'decision-matrix', title: '4.8 按部署场景的选型对比' },
-    { id: 'ch4-takeaways', title: '4.9 本章要点' },
+    { id: 'to-1', title: 'A.1 全插件 IoC vs 硬编码核心' },
+    { id: 'to-2', title: 'A.2 会话日志 vs 可变 CRUD' },
+    { id: 'to-3', title: 'A.3 严格 One-Shot 审批' },
+    { id: 'to-4', title: 'A.4 OS 写沙箱 vs 容器/MicroVM' },
+    { id: 'to-5', title: 'A.5 PTC vs Function Calling' },
+    { id: 'to-6', title: 'A.6 独立原生守护进程 vs N-API' },
+    { id: 'to-7', title: 'A.7 Plan Mode 软约束 vs 硬隔离' },
+    { id: 'decision-matrix', title: 'A.8 按部署场景的选型对比' },
+    { id: 'ch4-takeaways', title: 'A.9 本章要点' },
   ],
   content: `
     <div class="chapter-kicker">
-      <span class="tag amber">权衡与可靠性 · 第 4 章</span>
+      <span class="tag amber">附录 A · 架构权衡</span>
       <span class="tag">收益 · 代价 · 适用边界</span>
     </div>
-    <h1>架构设计权衡与选型</h1>
+    <h1>附录 A · 架构权衡与部署选型</h1>
     <p class="chapter-lead">
       本章分析 <code>dsh</code> 在 7 个关键设计点上的方案权衡：说明其选型依据、收益与代价，并给出不同部署场景下的替代选型。
     </p>
@@ -27,12 +27,12 @@ window.DSH_CHAPTERS.push({
     <div class="objectives-box">
       <div class="objectives-title">学习目标</div>
       <ul>
-        <li>针对 DSH 的 7 项设计选择（全插件 IoC、事件溯源、一次性审批、写隔离沙箱、PTC、独立原生进程、Plan 软约束），逐一说出其收益与代价。</li>
+        <li>针对 DSH 的 7 项设计选择（全插件 IoC、会话日志、一次性审批、写隔离沙箱、PTC、独立原生进程、Plan 软约束），逐一说出其收益与代价。</li>
         <li>当部署场景从“单机本地开发”切换到“多租户云端或不可信仓库”时，判断哪几项方案需要替换以及替代路径是什么。</li>
       </ul>
     </div>
 
-    <h2 id="to-1">4.1 取舍 1：全插件 Cordis IoC vs 硬编码核心</h2>
+    <h2 id="to-1">A.1 取舍 1：全插件 Cordis IoC vs 硬编码核心</h2>
     <p><strong>dsh 的选择</strong>：采用“Everything is a Plugin”，连 <code>agent-loop</code>、<code>llm</code>、<code>tools</code>、<code>session-persistence</code> 全都是可替换 Cordis 插件，并用 5 层 YAML Patch 拼装 232 个条目。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -53,7 +53,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="to-2">4.2 取舍 2：事件溯源与邻接迁移链 vs 可变 CRUD 数据库</h2>
+    <h2 id="to-2">A.2 取舍 2：会话日志与邻接迁移链 vs 可变 CRUD 数据库</h2>
     <p><strong>dsh 的选择</strong>：会话主日志采用不可变 JSONL（可选 Zstd 压缩）事件流，格式升级不原地改写老文件，而是 <code>session.vN.jsonl</code> 邻接生成新代际；所有状态视图由纯函数 <code>Projection</code> 折叠而成。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -74,7 +74,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="to-3">4.3 取舍 3：严格 One-Shot 审批 vs 会话级命令白名单</h2>
+    <h2 id="to-3">A.3 取舍 3：严格 One-Shot 审批 vs 会话级命令白名单</h2>
     <p><strong>dsh 的选择</strong>：<code>ApprovalService</code>（<code>packages/interaction/user-approval</code>）刻意<strong>不做任何 “Allow for session / Always allow” 缓存</strong>，也不做 Bash 命令 AST 白名单，每次需要提权都必须单次确认（<code>allowed-once</code>）；日常流畅度靠 <code>workspace-write</code> 沙箱免审批来保证。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -94,7 +94,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="to-4">4.4 取舍 4：OS 写隔离沙箱 vs 容器 / MicroVM 全隔离</h2>
+    <h2 id="to-4">A.4 取舍 4：OS 写隔离沙箱 vs 容器 / MicroVM 全隔离</h2>
     <p><strong>dsh 的选择</strong>：内置 <code>bwrap</code> / <code>Landlock</code> / <code>Seatbelt</code> / <code>Windows-ACL</code> 四套宿主原生写沙箱，但<strong>保留宿主全盘读与全网访问</strong>（不设 <code>--unshare-net</code>，不隔离读目录）。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -108,13 +108,13 @@ window.DSH_CHAPTERS.push({
       <div class="versus-col con">
         <div class="versus-title">代价</div>
         <ul>
-          <li><strong>无法防御数据外泄（Data Exfiltration）</strong>：提示注入可经由全盘读 + 全网出站直接偷走 <code>.credentials.yaml</code>、<code>~/.ssh</code>、<code>~/.aws</code>（详见第 6 章攻击链）。</li>
+          <li><strong>无法防御数据外泄（Data Exfiltration）</strong>：提示注入可经由全盘读 + 全网出站直接偷走 <code>.credentials.yaml</code>、<code>~/.ssh</code>、<code>~/.aws</code>（详见 <a href="#ch12" data-goto-chapter="ch12">第 12 章</a> 风险路径）。</li>
           <li>跨平台语义不对称：Linux <code>bwrap</code> 有私有 <code>tmpfs /tmp</code>，而 macOS Seatbelt / Landlock 共享宿主 <code>/tmp</code>；Windows ACL 还受 NTFS 硬链接限制。</li>
         </ul>
       </div>
     </div>
 
-    <h2 id="to-5">4.5 取舍 5：PTC 编程式工具调用 vs 原生 JSON Function Calling</h2>
+    <h2 id="to-5">A.5 取舍 5：PTC 编程式工具调用 vs 原生 JSON Function Calling</h2>
     <p><strong>dsh 的选择</strong>：双轨并存——<code>standard</code> 走原生多工具 + <code>cua_run_code</code>，<code>ptc</code> preset 将所有工具折叠为唯一工具 <code>run_code</code> + TS SDK 定义，在持久化 Node Worker 沙箱里用代码编排多步调用。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -134,7 +134,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="to-6">4.6 取舍 6：独立原生守护进程 vs Node N-API 扩展</h2>
+    <h2 id="to-6">A.6 取舍 6：独立原生守护进程 vs Node N-API 扩展</h2>
     <p><strong>dsh 的选择</strong>：POSIX <code>flock</code> 这种极小系统调用做成 N-API 扩展（<code>native/system</code>）；而复杂的 CUA 桌面观察/点击/截图拆成独立原生进程（<code>DSHComputerUse.app</code> Swift / <code>dsh-cua-windows.exe</code> .NET 10），走 Unix Socket / Named Pipe 通信。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -154,7 +154,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="to-7">4.7 取舍 7：Plan Mode 软提示约束 vs 硬摘除写工具 / 只读沙箱</h2>
+    <h2 id="to-7">A.7 取舍 7：Plan Mode 软提示约束 vs 硬摘除写工具 / 只读沙箱</h2>
     <p><strong>dsh 的选择</strong>：<code>packages/plan/plan-mode/src/index.ts:2-7</code> 明确选择<strong>仅通过系统提示段落约束模型不修改代码</strong>，不摘除 <code>write/edit/bash</code> 工具，也不切换 <code>sandboxPolicy</code> 到 <code>read-only</code>；且 <code>exit_plan_mode</code> 一旦注入便在本会话永久保留。</p>
     <div class="versus-grid">
       <div class="versus-col pro">
@@ -172,7 +172,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="decision-matrix">4.8 按部署场景的选型对比</h2>
+    <h2 id="decision-matrix">A.8 按部署场景的选型对比</h2>
     <div class="table-wrap">
       <table>
         <thead>
@@ -207,7 +207,7 @@ window.DSH_CHAPTERS.push({
       </table>
     </div>
 
-    <h2 id="ch4-takeaways">4.9 本章要点</h2>
+    <h2 id="ch4-takeaways">A.9 本章要点</h2>
     <div class="callout takeaway">
       <div class="callout-title">本章要点</div>
       <ul>

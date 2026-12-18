@@ -1,37 +1,35 @@
 window.DSH_CHAPTERS.push({
-  id: 'ch5',
-  num: '05',
-  group: '权衡与可靠性',
-  shortTitle: '运行期问题与事故复盘',
+  id: 'ch9',
+  num: '09',
+  group: '5. 可靠性与可观测性',
+  shortTitle: '故障模式与事故复盘',
   sections: [
-    { id: 'pitfall-compat', title: '5.1 兼容性变更与配置覆盖' },
-    { id: 'pitfall-cua', title: '5.2 CUA 默认启用范围变化' },
-    { id: 'pitfall-compaction', title: '5.3 上下文压缩与裁剪的信息丢失' },
-    { id: 'pitfall-runaway', title: '5.4 主循环与子 Agent 边界缺失' },
-    { id: 'pitfall-perm', title: '5.5 权限与反向代理配置误区' },
-    { id: 'postmortems', title: '5.6 仓库事故复盘与防御实践' },
-    { id: 'ch5-takeaways', title: '5.7 本章要点' },
+    { id: 'pitfall-compat', title: '9.1 兼容性变更与配置覆盖' },
+    { id: 'pitfall-compaction', title: '9.2 上下文压缩与裁剪的信息丢失' },
+    { id: 'pitfall-runaway', title: '9.3 主循环与子 Agent 边界缺失' },
+    { id: 'pitfall-perm', title: '9.4 配置与反向代理部署误区' },
+    { id: 'postmortems', title: '9.5 仓库事故复盘' },
+    { id: 'ch5-takeaways', title: '9.6 本章要点' },
   ],
   content: `
     <div class="chapter-kicker">
-      <span class="tag amber">权衡与可靠性 · 第 5 章</span>
-      <span class="tag">源码实证 + 官方 Postmortem</span>
+      <span class="tag">5. 可靠性与可观测性 · 第 9 章</span>
+      <span class="tag">非恶意故障 · 边界缺失 · Postmortem</span>
     </div>
-    <h1>运行期问题与事故复盘</h1>
+    <h1>故障模式与事故复盘</h1>
     <p class="chapter-lead">
-      围绕工程质量与防线，第 5 章与第 6 章相互独立：<strong>第 5 章聚焦可靠性（Reliability）——非恶意场景下的配置误用、压缩失真、循环失控与运行期边界问题</strong>；第 6 章聚焦安全性（Security）——恶意对抗下的威胁模型与攻防边界。本章每一类问题均附精确源码坐标、触发机理与规避手段。
+      本章聚焦<strong>非恶意场景下的运行期故障</strong>：配置覆盖、压缩失真、循环与子 Agent 失控、部署误区，以及仓库 <code>docs/postmortem/</code> 收录的 4 起典型事故。涉及恶意对抗与默认安全策略的风险（如 CUA 默认启用与 <code>auto-review</code> 卸载提权）归入 <a href="#ch11" data-goto-chapter="ch11">第 11–12 章</a>。
     </p>
-
     <div class="objectives-box">
       <div class="objectives-title">学习目标</div>
       <ul>
-        <li>定位 <code>cordis.patch.yml</code> 整块覆盖导致配置丢失、CUA 默认开启、Pruner 截断最新工具结果、Todo 跨 Turn 清零等问题的触发条件与规避方法。</li>
-        <li>说明当前版本中 <code>ReactLoopAgent</code> 与 <code>SubagentRuntime</code> 缺少哪些硬上限，以及失控路径如何产生。</li>
-        <li>从仓库 4 篇 Postmortem（<code>0001</code>–<code>0004</code>）和 V8 <code>SlicedString</code> 案例中，整理出避免“单测全绿但线上失效”的校验手段。</li>
+        <li>识别 DSH 在配置覆盖、上下文估算与无界循环上的典型运行期故障模式。</li>
+        <li>避免反向代理部署、Plan Mode 预期与文件覆盖检查上的常见误配。</li>
+        <li>从官方 4 篇 Postmortem 中提炼可沉淀为静态门禁的防御经验。</li>
       </ul>
     </div>
 
-    <h2 id="pitfall-compat">5.1 兼容性变更与配置覆盖</h2>
+    <h2 id="pitfall-compat">9.1 兼容性变更与配置覆盖</h2>
     <div class="callout danger">
       <div class="callout-title">问题 1：预览期破坏性变更与 <code>cordis.patch.yml</code> 整块覆盖</div>
       <p>
@@ -46,21 +44,7 @@ window.DSH_CHAPTERS.push({
       </ul>
     </div>
 
-    <h2 id="pitfall-cua">5.2 CUA 默认启用范围变化</h2>
-    <div class="callout warning">
-      <div class="callout-title">问题 2：v0.3.0-rc.2 起 macOS/Windows 默认启用 CUA</div>
-      <p>
-        <span class="source-cite">packages/computer-use/cua/src/index.ts:637</span>
-        <span class="source-cite">packages/bundle/web-app/cua.patch.yml:1-32</span>
-        <span class="source-cite">docs/upgrade-guide/v0.3.0-rc.2/cua-default-enabled/guide.md</span>
-      </p>
-      <ul>
-        <li><strong>事实核查</strong>：<code>ui-cua</code> 的 Schema 默认值已设为 <code>enabled: Schema.boolean().default(true).volatile()</code>。在 macOS/Windows 上启动 <code>dsh web</code> 或 Desktop 客户端时，只要没有显式写 <code>enabled: false</code>，<code>cua-runtime</code> 下的 6 个原生子插件立刻挂载，暴露 <code>cua_run_code</code>/<code>cua</code> 工具并拉起本地原生助手和窗口预览。</li>
-        <li><strong>踩坑场景</strong>：从早期版本升级到 <code>rc.2/rc.3</code> 时若仍以为 CUA 是可选插件（旧的 <code>dsh-cua-bundle</code> 甚至会被 <code>migrateCuaBundle()</code> 自动迁移成 <code>enabled: true</code>），就会无意中把宿主机桌面观察与操控面暴露给 Agent。</li>
-      </ul>
-    </div>
-
-    <h2 id="pitfall-compaction">5.3 上下文压缩与裁剪的信息丢失</h2>
+    <h2 id="pitfall-compaction">9.2 上下文压缩与裁剪的信息丢失</h2>
     <p>
       <span class="source-cite">packages/compaction/compaction-tool-result-pruner/src/index.ts:83-181</span>
       <span class="source-cite">packages/compaction/compaction-basic/src/{config,region,summarizer}.ts</span>
@@ -111,7 +95,7 @@ window.DSH_CHAPTERS.push({
       </table>
     </div>
 
-    <h2 id="pitfall-runaway">5.4 主循环与子 Agent 边界缺失</h2>
+    <h2 id="pitfall-runaway">9.3 主循环与子 Agent 边界缺失</h2>
     <p>
       <span class="source-cite">packages/core/agent-loop/src/agent.ts:273,332</span>
       <span class="source-cite">packages/guard/repeat-tool-reminder/src/index.ts</span>
@@ -127,15 +111,20 @@ window.DSH_CHAPTERS.push({
       <li><strong><code>interrupt_agent</code> 不杀孙子节点 + 权限继承放大</strong>：中断子 Agent 时源码显式声明<strong>不会停止该子 Agent 派生出的孙子任务</strong>；进程内子 Agent 还会继承父会话的 <code>danger-full-access</code> 预设并将 <code>approval</code> 固定为 <code>'never'</code>——等于最多 8 个无审批无沙箱并发引擎一起高速运行。</li>
     </ul>
 
-    <h2 id="pitfall-perm">5.5 权限与反向代理配置误区</h2>
+    <h2 id="pitfall-perm">9.4 配置与反向代理部署误区</h2>
     <ul>
-      <li><strong>误把 Plan Mode 当只读保护</strong>：<code>packages/plan/plan-mode/src/index.ts:2-7</code> 明文注明 Plan Mode 只是提示词约束，不会切只读沙箱也不移除写工具。</li>
-      <li><strong><code>fs-observation-policy</code> 默认关闭</strong>：<code>dsh-base</code> 将其设为 <code>disabled: true</code>（<code>base/cordis.patch.yml:312-314</code>），导致 <code>write/edit/delete</code> 默认不检查“是否先读过文件”也不做版本 CAS，可能在未读取文件的情况下覆盖用户未提交修改。</li>
-      <li><strong>实验 <code>auto-review</code> 卸载时 Fail-Open 提权</strong>：<code>packages/experimental/auto-review/src/index.ts:795-800</code> 在插件热卸载时，直接把活跃的 <code>auto</code> 会话改成 <code>danger-full-access</code>（无沙箱 + <code>approval: never</code>），而非 Fail-Closed 回退到 <code>workspace-write</code>。</li>
-      <li><strong>反向代理部署常见配置错误（<code>docs/user/guide/public-deployments.md:15-35</code>）</strong>：① <code>--public-url</code> 仅用于展示链接，<strong>不会自动加入 <code>--trusted-host</code></strong>，不配后者全接口 403；② 反代把 <code>Host</code> 改写为 <code>127.0.0.1</code> 会破坏 Host/Origin 同源校验；③ 漏配 TLS 或 Cookie Path 重写会在明文网络泄露 30 天有效的 Owner Cookie。</li>
+      <li><strong>误把 Plan Mode 当只读保护</strong>：<code>packages/plan/plan-mode/src/index.ts:2-7</code> 明确注明 Plan Mode 只是提示词约束，不会切换只读沙箱，也不会移除写工具。</li>
+      <li><strong><code>fs-observation-policy</code> 默认关闭</strong>：<code>dsh-base</code> 将其设为 <code>disabled: true</code>（<code>base/cordis.patch.yml:312-314</code>），导致 <code>write/edit/delete</code> 默认不检查「是否先读过文件」也不做版本 CAS，可能直接覆盖用户未提交的本地修改。</li>
+      <li><strong>反向代理部署常见配置错误（<code>docs/user/guide/public-deployments.md:15-35</code>）</strong>：① <code>--public-url</code> 仅用于展示链接，<strong>不会自动加入 <code>--trusted-host</code></strong>，漏配会导致全接口 403；② 反代把 <code>Host</code> 改写为 <code>127.0.0.1</code> 会破坏同源校验；③ 漏配 TLS 或错误改写 Cookie Path 会导致会话无法维持或凭据暴露。</li>
     </ul>
+    <div class="callout note">
+      <div class="callout-title">安全默认策略交叉索引</div>
+      <p>
+        与安全边界直接相关的 <strong>v0.3.0-rc.2 起 macOS/Windows 默认启用 CUA</strong>（<code>ui-cua.enabled</code>）与 <strong><code>auto-review</code> 卸载时 Fail-Open 回落 <code>danger-full-access</code></strong> 已统一归入 <a href="#ch11" data-goto-chapter="ch11">第 11 章</a> 与 <a href="#ch12" data-goto-chapter="ch12">第 12 章（风险验证与修复方案）</a>，避免重复叙述。
+      </p>
+    </div>
 
-    <h2 id="postmortems">5.6 仓库事故复盘（<code>docs/postmortem/</code>）与防御实践</h2>
+    <h2 id="postmortems">9.5 仓库事故复盘（<code>docs/postmortem/</code>）与防御实践</h2>
     <p>仓库 <code>docs/postmortem/</code> 记录了 4 起典型的生产与集成事故，每一篇都沉淀成了仓库的 CI 静态门禁：</p>
 
     <div class="stack-list">
@@ -172,7 +161,7 @@ window.DSH_CHAPTERS.push({
       </p>
     </div>
 
-    <h2 id="ch5-takeaways">5.7 本章要点</h2>
+    <h2 id="ch5-takeaways">9.6 本章要点</h2>
     <div class="callout takeaway">
       <div class="callout-title">本章要点</div>
       <ul>

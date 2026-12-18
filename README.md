@@ -4,20 +4,43 @@
 
 在线阅读：[cybermaxluo.github.io/deepseek-harness-course](https://cybermaxluo.github.io/deepseek-harness-course/)
 
-这是一本基于 `deepseek-ai/deepseek-harness` `v0.3.0-rc.3`（`d87fa15e`）源码整理的中文学习文档。它从总览和参考架构讲到 Agent 核心、Harness 运行时、设计权衡、运行期问题、安全设计和自检题。
+这是一本基于 `deepseek-ai/deepseek-harness` `v0.3.0-rc.3`（`d87fa15e`）源码整理的中文学习文档。全书按**前言 + 6 个架构分组（每组 2 章，共 12 章）+ 3 份附录**组织，自底向上涵盖架构基础、运行时与存储层、执行与调度层、集成与接入层、可靠性与可观测性、安全架构以及架构权衡与自检。
 
-页面按 GitBook 式的阅读结构组织：左侧章节目录、右侧本页目录、章节翻页、全文搜索、深浅色主题。第 6 章还有一个可以直接在浏览器里打开的交互式风险演示。
+页面按 GitBook 式的阅读结构组织：左侧章节目录、右侧本页目录、章节翻页、全文搜索、深浅色主题。第 12 章包含可在浏览器中直接运行的交互式风险演示、动态验证记录与修复补丁。
 
 ## 章节目录
 
-- [00 导读与项目概览](https://cybermaxluo.github.io/deepseek-harness-course/#ch0)
-- [01 参考架构与设计原则](https://cybermaxluo.github.io/deepseek-harness-course/#ch1)
-- [02 Agent 核心子系统](https://cybermaxluo.github.io/deepseek-harness-course/#ch2)
-- [03 Harness 运行时与扩展](https://cybermaxluo.github.io/deepseek-harness-course/#ch3)
-- [04 设计权衡与选型](https://cybermaxluo.github.io/deepseek-harness-course/#ch4)
-- [05 运行期问题与事故复盘](https://cybermaxluo.github.io/deepseek-harness-course/#ch5)
-- [06 威胁模型与安全设计](https://cybermaxluo.github.io/deepseek-harness-course/#ch6)
-- [07 架构专题与自检](https://cybermaxluo.github.io/deepseek-harness-course/#ch7)
+**前言**
+- [00 导读](https://cybermaxluo.github.io/deepseek-harness-course/#ch0)
+
+**1. 架构基础**
+- [01 参考架构与设计约束](https://cybermaxluo.github.io/deepseek-harness-course/#ch1)
+- [02 会话生命周期](https://cybermaxluo.github.io/deepseek-harness-course/#ch2)
+
+**2. 运行时与存储层（L1–L3）**
+- [03 插件容器与配置装配](https://cybermaxluo.github.io/deepseek-harness-course/#ch3)
+- [04 会话日志与状态存储](https://cybermaxluo.github.io/deepseek-harness-course/#ch4)
+
+**3. 执行与调度层（L4）**
+- [05 提示词与上下文管理](https://cybermaxluo.github.io/deepseek-harness-course/#ch5)
+- [06 执行循环与任务调度](https://cybermaxluo.github.io/deepseek-harness-course/#ch6)
+
+**4. 集成与接入层（L0 / L5）**
+- [07 原生执行与 MCP 集成](https://cybermaxluo.github.io/deepseek-harness-course/#ch7)
+- [08 RPC 传输与多端架构](https://cybermaxluo.github.io/deepseek-harness-course/#ch8)
+
+**5. 可靠性与可观测性**
+- [09 故障模式与事故复盘](https://cybermaxluo.github.io/deepseek-harness-course/#ch9)
+- [10 可观测性与测试验证](https://cybermaxluo.github.io/deepseek-harness-course/#ch10)
+
+**6. 安全架构**
+- [11 威胁建模与安全控制](https://cybermaxluo.github.io/deepseek-harness-course/#ch11)
+- [12 风险验证与修复方案](https://cybermaxluo.github.io/deepseek-harness-course/#ch12)
+
+**附录**
+- [A 架构权衡与部署选型](https://cybermaxluo.github.io/deepseek-harness-course/#app-a)
+- [B 专题自检](https://cybermaxluo.github.io/deepseek-harness-course/#app-b)
+- [C 术语表与关于本书](https://cybermaxluo.github.io/deepseek-harness-course/#app-c)
 
 ## 本地预览
 
@@ -28,11 +51,11 @@ python3 -m http.server 4173
 # 打开 http://127.0.0.1:4173/
 ```
 
-章节正文在 `chapters/ch0-overview.js` … `chapters/ch7-review.js`，样式和交互在 `assets/`。图片路径全部是相对路径，因此从 GitHub Pages 的 `/deepseek-harness-course/` 子路径访问也能直接用。
+章节正文在 `chapters/ch00-preface.js` … `chapters/ch12-security-verification.js` 与 `chapters/app-{a,b,c}-*.js`，样式和交互在 `assets/`。图片路径全部是相对路径，因此从 GitHub Pages 的 `/deepseek-harness-course/` 子路径访问也能直接用。
 
 ## 安全复核材料
 
-第 6 章引用的五条边界复核、PoC、真实窗口截图和 v6 修复补丁另在一个仓库：
+第 12 章引用的五条边界复核、PoC、真实窗口截图和修复补丁另在一个仓库：
 
 <https://github.com/cybermaxluo/deepseek-harness-security-review>
 

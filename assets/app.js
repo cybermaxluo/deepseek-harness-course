@@ -746,7 +746,7 @@
             hits.push({
               id: item.id,
               anchor: s.id,
-              chLabel: `第 ${item.num} 章`,
+              chLabel: /^[A-Z]$/.test(item.num) ? `附录 ${item.num}` : `第 ${item.num} 章`,
               title: s.title,
               snippet: `${item.title} · 章节小节匹配`,
             });
@@ -759,7 +759,7 @@
           hits.push({
             id: item.id,
             anchor: null,
-            chLabel: `第 ${item.num} 章`,
+            chLabel: /^[A-Z]$/.test(item.num) ? `附录 ${item.num}` : `第 ${item.num} 章`,
             title: item.title,
             snippet: (start > 0 ? '…' : '') + item.text.slice(start, end) + (end < item.text.length ? '…' : ''),
           });

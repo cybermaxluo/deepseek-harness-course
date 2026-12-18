@@ -1,8 +1,8 @@
 window.DSH_CHAPTERS.push({
   id: 'ch1',
   num: '01',
-  group: '概览与架构',
-  shortTitle: '参考架构与设计原则',
+  group: '1. 架构基础',
+  shortTitle: '参考架构与设计约束',
   sections: [
     { id: 'five-layer-model', title: '1.1 五层参考架构' },
     { id: 'eight-principles', title: '1.2 通用设计原则' },
@@ -11,10 +11,10 @@ window.DSH_CHAPTERS.push({
   ],
   content: `
     <div class="chapter-kicker">
-      <span class="tag success">概览与架构 · 第 1 章</span>
+      <span class="tag success">1. 架构基础 · 第 1 章</span>
       <span class="tag takeaway">框架无关 · 可跨项目迁移</span>
     </div>
-    <h1>参考架构与设计原则</h1>
+    <h1>参考架构与设计约束</h1>
     <p class="chapter-lead">
       本章剥离 <code>dsh</code> 与 Cordis 的具体实现，归纳通用的 <strong>Agent + Harness 五层参考架构</strong>与 <strong>8 条工程设计原则</strong>，用于指导同类 Agent 平台架构设计。
     </p>
@@ -119,7 +119,7 @@ window.DSH_CHAPTERS.push({
 
     <div class="card-grid">
       <div class="info-card">
-        <h4>1. 事件溯源上下文</h4>
+        <h4>1. 会话日志作为上下文来源</h4>
         <p><strong>核心</strong>：<code>Model-visible ⟺ logged</code>。不把对话历史当内存可变数组维护，而作为 Append-only 事件流存储，每次请求纯函数投影 <code>messages[]</code>。</p>
         <p><strong>收益</strong>：直接获得分叉（Fork）、断点恢复（Resume）、无密钥快照回归测试，以及可审计的压缩溯源。</p>
       </div>
@@ -164,7 +164,7 @@ window.DSH_CHAPTERS.push({
     <p>从零设计一个支持多端、长程任务与工具执行的 Agent 平台时，可按以下五个步骤确定架构：</p>
     <ol>
       <li><strong>Step 1 · 划清分层边界</strong>：明确分离 <strong>Agent 层</strong>（Turn/Step、上下文压缩、工具编排）与 <strong>Harness 底座</strong>（能力接口、持久化、沙箱、多端接入），禁止业务工具直接 import 底层执行实现。</li>
-      <li><strong>Step 2 · 锁定事件溯源契约</strong>：定义最小完备的 <code>SessionEvent</code> 集合与不可变存储格式，确立 <code>Model-visible ⟺ logged</code>，设计滞后投影缓存与中断尾日志修复规则（<code>claim.pending</code> + <code>ToolCallRecovery</code>）。</li>
+      <li><strong>Step 2 · 锁定会话日志契约</strong>：定义最小完备的 <code>SessionEvent</code> 集合与不可变存储格式，确立 <code>Model-visible ⟺ logged</code>，设计滞后投影缓存与中断尾日志修复规则（<code>claim.pending</code> + <code>ToolCallRecovery</code>）。</li>
       <li><strong>Step 3 · 设计缓存友好循环</strong>：在主循环上暴露独立的拦截扩展点，落实增量 System Admission、有序工具快照 <code>ToolStep</code>、Barrier 并发调度以及三级上下文治理（Spill → Pruner → Prefix 摘要）。</li>
       <li><strong>Step 4 · 建立能力接口与多端接入</strong>：通过统一能力接口适配本地、容器或远端执行环境，对外只暴露单一强类型 RPC/Projection 投影面，使 CLI、Web、Desktop、IDE 与 SDK 共享同一套状态语义。</li>
       <li><strong>Step 5 · 叠加纵深安全与硬预算上限</strong>：在执行层补齐读/写/网三项隔离，凭据移出沙箱，控制面全量 Fail-Closed，并为主循环与子 Agent 树设置硬性的步数、时长、Token 与并发上限。</li>

@@ -1,21 +1,20 @@
 window.DSH_CHAPTERS.push({
-  id: 'ch7',
-  num: '07',
-  group: '专题自检',
-  shortTitle: '架构专题与自检',
+  id: 'app-b',
+  num: 'B',
+  group: '附录',
+  shortTitle: '专题自检',
   sections: [
-    { id: 'qa-guide', title: '7.1 专题筛选' },
-    { id: 'qa-list', title: '7.2 12 个工程专题' },
-    { id: 'master-summary', title: '7.3 全书要点汇总' },
+    { id: 'qa-guide', title: 'B.1 专题筛选与 12 题自检' },
+    { id: 'master-summary', title: 'B.2 全书要点汇总' },
   ],
   content: `
     <div class="chapter-kicker">
-      <span class="tag takeaway">专题自检 · 第 7 章</span>
+      <span class="tag takeaway">附录 B · 专题自检</span>
       <span class="tag">Agent 内核 · Harness 底座 · CUA 底层 · 安全攻防</span>
     </div>
-    <h1>架构专题与自检（12 专题）</h1>
+    <h1>附录 B · 专题自检（12 题）</h1>
     <p class="chapter-lead">
-      学完前六章后，本章将全书核心工程问题整理为 <strong>12 个跨章节综合专题</strong>。每个专题采用标准化四段式结构：「<strong>核心知识点 → 核心结论 → dsh 源码实证 → 工程延伸与架构演进</strong>」。建议先点击右侧<strong>“全部折叠（自测思考）”</strong>，自己独立推演一遍再展开对照，检验掌握程度。
+      学完正文 12 章后，本章将全书核心工程问题整理为 <strong>12 个跨章节综合专题</strong>。每个专题采用标准化四段式结构：「<strong>核心知识点 → 核心结论 → dsh 源码实证 → 工程延伸与架构演进</strong>」。建议先点击右侧<strong>“全部折叠（自测思考）”</strong>，自己独立推演一遍再展开对照，检验掌握程度。
     </p>
 
     <div class="objectives-box">
@@ -26,7 +25,8 @@ window.DSH_CHAPTERS.push({
       </ul>
     </div>
 
-    <div id="qa-guide" class="qa-toolbar">
+    <h2 id="qa-guide">B.1 专题筛选与 12 题自检</h2>
+    <div class="qa-toolbar">
       <button class="filter-btn active" data-filter="all">全部 12 专题</button>
       <button class="filter-btn" data-filter="agent">Agent 内核 (4)</button>
       <button class="filter-btn" data-filter="harness">Harness 底座 (3)</button>
@@ -47,9 +47,9 @@ window.DSH_CHAPTERS.push({
         </button>
         <div class="qa-body">
           <div class="qa-section-label">核心知识点</div>
-          <p>Turn/Step 双层状态机、事件溯源取消安全点、Durable Inbox 认领回退、API 协议完整性修复、Barrier 并发调度。</p>
+          <p>Turn/Step 双层状态机、会话日志取消安全点、Durable Inbox 认领回退、API 协议完整性修复、Barrier 并发调度。</p>
           <div class="qa-section-label">核心结论</div>
-          <p>围绕三根支柱保一致性：① <strong>事件溯源 + 取消安全点</strong>（模型可见内容先写日志，准备阶段取消零脏写）；② <strong>Durable Inbox 认领回退</strong>（未入 <code>step/start</code> 前挂在 <code>claim.pending</code>，中断可退回）；③ <strong>ToolCallRecovery + 屏障并发</strong>（中途崩溃自动补齐合成 <code>tool/result</code>，读工具并发池、写工具独占屏障、提交严格保序）。</p>
+          <p>围绕三根支柱保一致性：① <strong>会话日志 + 取消安全点</strong>（模型可见内容先写日志，准备阶段取消零脏写）；② <strong>Durable Inbox 认领回退</strong>（未入 <code>step/start</code> 前挂在 <code>claim.pending</code>，中断可退回）；③ <strong>ToolCallRecovery + 屏障并发</strong>（中途崩溃自动补齐合成 <code>tool/result</code>，读工具并发池、写工具独占屏障、提交严格保序）。</p>
           <div class="qa-section-label">dsh 源码实证</div>
           <p>在 <code>packages/core/agent-loop/src/agent.ts</code> 中，失败/重试流写入 log-only 的 <code>assistant/attempt</code> 而非 <code>assistant/message</code>；工具批次在 <code>packages/core/tools/src/batch.ts</code> 中拆为串行 <code>prepare</code> → 有界并发 <code>dispatch</code>（<code>maxParallelToolCalls=10</code>）→ 严格顺序 <code>complete</code>，默认 fail-closed 为 <code>exclusive</code>。</p>
           <div class="qa-section-label extend">工程延伸与演进：子进程忽略 SIGTERM 时的超时处理</div>
@@ -146,7 +146,7 @@ window.DSH_CHAPTERS.push({
         <button class="qa-summary">
           <div>
             <div class="qa-meta"><span class="tag teal">Harness 底座</span><span class="tag">专题 06</span></div>
-            事件溯源用于 Agent 会话持久化有哪些架构收益与代价？如何安全演进存储格式？
+            只追加会话日志用于 Agent 持久化有哪些架构收益与代价？如何安全演进存储格式？
           </div>
           <span class="qa-chevron">▼</span>
         </button>
@@ -290,7 +290,7 @@ window.DSH_CHAPTERS.push({
       </div>
     </div>
 
-    <h2 id="master-summary">7.3 全书要点汇总</h2>
+    <h2 id="master-summary">B.2 全书要点汇总</h2>
     <div class="callout takeaway">
       <div class="callout-title">全书要点汇总</div>
       <ol>

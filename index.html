@@ -28,7 +28,7 @@
     </div>
     <nav id="chapter-nav" class="chapter-nav"></nav>
     <div class="sidebar-footer">
-      <span id="progress-text">0 / 8 已读</span>
+      <span id="progress-text">0 / 16 已读</span>
       <span class="footer-sep">·</span>
       <span><kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> 翻页</span>
     </div>
@@ -53,8 +53,8 @@
         <nav class="top-nav" aria-label="快捷导航">
           <a href="#ch0" class="top-nav-link" data-quick-ch="ch0">导读</a>
           <a href="#ch1" class="top-nav-link" data-quick-ch="ch1">参考架构</a>
-          <a href="#ch6" class="top-nav-link" data-quick-ch="ch6">安全设计</a>
-          <a href="#ch7" class="top-nav-link" data-quick-ch="ch7">专题自检</a>
+          <a href="#ch11" class="top-nav-link" data-quick-ch="ch11">安全架构</a>
+          <a href="#app-b" class="top-nav-link" data-quick-ch="app-b">专题自检</a>
         </nav>
         <span class="topbar-divider" aria-hidden="true"></span>
         <button id="takeaway-mode-btn" class="text-toggle" title="高亮各章要点">要点</button>
@@ -73,7 +73,7 @@
     <div class="doc-container">
       <main id="main-content" class="main-content">
         <p class="author-credit">
-          作者 <a href="#ch0/about-author" data-goto-chapter="ch0" data-goto-anchor="about-author" rel="author">Max Luo</a>
+          作者 <a href="#app-c/about-author" data-goto-chapter="app-c" data-goto-anchor="about-author" rel="author">Max Luo</a>
           <span class="credit-sep">·</span>
           <a href="https://github.com/cybermaxluo" target="_blank" rel="noopener">GitHub @cybermaxluo</a>
         </p>
@@ -115,14 +115,22 @@
   </div>
 
   <script>window.DSH_CHAPTERS = [];</script>
-  <script src="chapters/ch0-overview.js"></script>
-  <script src="chapters/ch1-reference-arch.js"></script>
-  <script src="chapters/ch2-agent-core.js"></script>
-  <script src="chapters/ch3-harness-runtime.js"></script>
-  <script src="chapters/ch4-tradeoffs.js"></script>
-  <script src="chapters/ch5-reliability.js"></script>
-  <script src="chapters/ch6-security.js"></script>
-  <script src="chapters/ch7-review.js"></script>
+  <script src="chapters/ch00-preface.js"></script>
+  <script src="chapters/ch01-reference-arch.js"></script>
+  <script src="chapters/ch02-session-lifecycle.js"></script>
+  <script src="chapters/ch03-runtime-config.js"></script>
+  <script src="chapters/ch04-session-storage.js"></script>
+  <script src="chapters/ch05-context-management.js"></script>
+  <script src="chapters/ch06-execution-loop.js"></script>
+  <script src="chapters/ch07-native-mcp.js"></script>
+  <script src="chapters/ch08-rpc-surfaces.js"></script>
+  <script src="chapters/ch09-reliability.js"></script>
+  <script src="chapters/ch10-observability-testing.js"></script>
+  <script src="chapters/ch11-security-architecture.js"></script>
+  <script src="chapters/ch12-security-verification.js"></script>
+  <script src="chapters/app-a-tradeoffs.js"></script>
+  <script src="chapters/app-b-self-check.js"></script>
+  <script src="chapters/app-c-glossary-about.js"></script>
   <script src="assets/app.js"></script>
 </body>
 </html>
