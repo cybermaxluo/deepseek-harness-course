@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Max Luo" />
+  <meta name="description" content="基于 DeepSeek Harness (dsh) v0.3.0-rc.3 源码的系统架构、运行期可靠性与安全设计学习文档，作者 Max Luo (@cybermaxluo)。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="DeepSeek Harness (DSH) 架构学习文档" />
+  <meta property="og:description" content="基于 deepseek-ai/deepseek-harness v0.3.0-rc.3 源码整理的 Agent 与 Harness 架构、设计权衡、运行期问题与安全威胁建模学习档案。" />
+  <link rel="canonical" href="https://cybermaxluo.github.io/deepseek-harness-course/" />
+  <meta property="og:url" content="https://cybermaxluo.github.io/deepseek-harness-course/" />
+  <title>DeepSeek Harness (DSH) 架构学习文档</title>
+  <link rel="icon" type="image/svg+xml" href="assets/dsh-logo.svg" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
+
+  <!-- Full-Height Left Sidebar (VitePress Book Style) -->
+  <aside id="sidebar" class="sidebar" aria-label="文档目录">
+    <div class="sidebar-brand">
+      <a href="#ch0" class="brand-link" id="brand-home">
+        <img src="assets/dsh-logo.svg" alt="DSH Logo" class="brand-logo" width="20" height="20" />
+        <span>DSH 架构学习文档</span>
+      </a>
+      <span class="brand-ver" style="white-space:nowrap">v0.3.0-rc.3</span>
+    </div>
+    <nav id="chapter-nav" class="chapter-nav"></nav>
+    <div class="sidebar-footer">
+      <span id="progress-text">0 / 8 已读</span>
+      <span class="footer-sep">·</span>
+      <span><kbd class="kbd">←</kbd> <kbd class="kbd">→</kbd> 翻页</span>
+    </div>
+  </aside>
+
+  <!-- Right Main Shell (Topbar spans content area, pure white) -->
+  <div class="shell-right">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="menu-toggle" class="icon-btn mobile-only" aria-label="展开目录" title="目录">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+        <div class="search-box">
+          <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="搜索书中内容" autocomplete="off" />
+          <kbd class="kbd">/</kbd>
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <nav class="top-nav" aria-label="快捷导航">
+          <a href="#ch0" class="top-nav-link" data-quick-ch="ch0">导读</a>
+          <a href="#ch1" class="top-nav-link" data-quick-ch="ch1">参考架构</a>
+          <a href="#ch6" class="top-nav-link" data-quick-ch="ch6">安全设计</a>
+          <a href="#ch7" class="top-nav-link" data-quick-ch="ch7">专题自检</a>
+        </nav>
+        <span class="topbar-divider" aria-hidden="true"></span>
+        <button id="takeaway-mode-btn" class="text-toggle" title="高亮各章要点">要点</button>
+        <button id="theme-toggle" class="vp-switch" role="switch" aria-checked="false" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <span class="vp-switch-thumb">
+            <svg class="icon-sun" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            <svg class="icon-moon" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+          </span>
+        </button>
+        <a class="social-link" href="https://github.com/cybermaxluo" target="_blank" rel="noopener" aria-label="Max Luo GitHub" title="GitHub @cybermaxluo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>
+        </a>
+      </div>
+    </header>
+
+    <div class="doc-container">
+      <main id="main-content" class="main-content">
+        <p class="author-credit">
+          作者 <a href="#ch0/about-author" data-goto-chapter="ch0" data-goto-anchor="about-author" rel="author">Max Luo</a>
+          <span class="credit-sep">·</span>
+          <a href="https://github.com/cybermaxluo" target="_blank" rel="noopener">GitHub @cybermaxluo</a>
+        </p>
+        <article id="chapter-article" class="article vp-doc"></article>
+        <div id="chapter-complete-bar" class="complete-bar"></div>
+        <nav id="pager" class="pager" aria-label="章节翻页"></nav>
+        <footer class="article-footer">
+          <div class="footer-meta">
+            原创文档与图示 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a> · 源码分析基线 <a href="https://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener">deepseek-ai/deepseek-harness</a> <code>v0.3.0-rc.3</code> (<code>d87fa15e</code>) · <a href="https://github.com/cybermaxluo/deepseek-harness-course" target="_blank" rel="noopener">本站源码</a>
+          </div>
+          <div class="footer-copy">Copyright © 2026 <a href="https://github.com/cybermaxluo" target="_blank" rel="noopener">Max Luo (@cybermaxluo)</a></div>
+        </footer>
+      </main>
+
+      <aside class="toc-aside" aria-label="本页目录">
+        <div class="toc-sticky">
+          <div class="toc-title">本页目录</div>
+          <nav id="page-toc" class="page-toc"></nav>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Diagram Zoom Lightbox Modal -->
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="图示放大查看">
+    <div class="lightbox-toolbar">
+      <span id="lightbox-caption" class="lightbox-caption"></span>
+      <div class="lightbox-actions">
+        <button id="zoom-out" class="lb-btn" title="缩小">−</button>
+        <span id="zoom-level" class="lb-zoom">100%</span>
+        <button id="zoom-in" class="lb-btn" title="放大">+</button>
+        <button id="zoom-reset" class="lb-btn" title="重置">实际大小</button>
+        <button id="lightbox-close" class="lb-btn" title="关闭 (ESC)">关闭</button>
+      </div>
+    </div>
+    <div id="lightbox-stage" class="lightbox-stage">
+      <div id="lightbox-inner" class="lightbox-inner"></div>
+    </div>
+  </div>
+
+  <script>window.DSH_CHAPTERS = [];</script>
+  <script src="chapters/ch0-overview.js"></script>
+  <script src="chapters/ch1-reference-arch.js"></script>
+  <script src="chapters/ch2-agent-core.js"></script>
+  <script src="chapters/ch3-harness-runtime.js"></script>
+  <script src="chapters/ch4-tradeoffs.js"></script>
+  <script src="chapters/ch5-reliability.js"></script>
+  <script src="chapters/ch6-security.js"></script>
+  <script src="chapters/ch7-review.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
