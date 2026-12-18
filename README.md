@@ -55,14 +55,14 @@ python3 -m http.server 4173
 
 ## 安全复核材料
 
-学习 DeepSeek Harness 的架构设计时，我注意到 `workspace-write` 沙箱只限制文件写入。沙箱里的进程仍能读文件、访问本机服务。我顺着这个权限边界往下查，确认了 5 个可以复现的问题，记录在第 12 章。
+第 12 章引用的五条边界复核、PoC、真实窗口截图和修复补丁另在一个仓库：
 
-这次复核针对的是攻击者已经能以同一用户的身份在沙箱里跑命令的场景。其中，影响最直接的是 DSH-P2。如果还能读到 DSH 的数据目录，就能利用里面的凭据调用只有 Owner 才能用的只读 RPC。其他问题涉及插件审批、卸载 auto-review 时的清理、撤销 CUA 授权等环节。
+<https://github.com/cybermaxluo/deepseek-harness-security-review>
 
-完整的复核材料和修复补丁见[安全复核仓库](https://github.com/cybermaxluo/deepseek-harness-security-review)。反馈见[上游项目的讨论帖](https://github.com/deepseek-ai/deepseek-harness/discussions/15987)。
+对应的官方反馈帖：<https://github.com/deepseek-ai/deepseek-harness/discussions/15987>
 
 ## 说明
 
-这是一份独立的学习文档。文中的实现细节以引用的提交为准，后续版本可能需要重新对照源码。
+这不是 DeepSeek 官方文档。源码事实以所引 commit 为准；`v0.3.0-rc.3` 后续的版本可能需要重新对照源码。
 
 原创文档与图示采用 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。引用的 DeepSeek Harness 源码采用 MIT 许可。

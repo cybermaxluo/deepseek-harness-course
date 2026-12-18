@@ -55,14 +55,14 @@ The chapter bodies live in `chapters/ch00-preface.js` through `chapters/ch12-sec
 
 ## Security review companion
 
-While studying the DeepSeek Harness architecture, I noticed that the `workspace-write` sandbox only restricts file writes. Processes inside the sandbox can still read files and reach local services. I looked into that boundary further and confirmed five reproducible issues, which I documented in Chapter 12.
+The five boundary findings referenced in chapter 12, their PoCs, screenshots and remediation patches are in a separate repository:
 
-The review assumes that an attacker can already run commands inside the sandbox under the same user account. DSH-P2 has the most direct impact. If the attacker can also read the DSH data directory, they can use the credentials there to make a read-only RPC call that requires the Owner role. Other findings involve areas such as plugin approval, cleanup when auto-review is uninstalled, and CUA authorization revocation.
+<https://github.com/cybermaxluo/deepseek-harness-security-review>
 
-The full review materials and patches are in the [security review repository](https://github.com/cybermaxluo/deepseek-harness-security-review). The findings were reported in an [upstream discussion](https://github.com/deepseek-ai/deepseek-harness/discussions/15987).
+Official discussion: <https://github.com/deepseek-ai/deepseek-harness/discussions/15987>
 
 ## Notes
 
-This is an independent study guide. Its implementation details refer to the cited commit and may need to be checked again for later versions.
+This is not official DeepSeek documentation. Source facts are tied to the cited commit; later `v0.3.0-rc.3` builds may need a fresh check.
 
 Original documents and diagrams are licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Quoted DeepSeek Harness source remains under the MIT license.
